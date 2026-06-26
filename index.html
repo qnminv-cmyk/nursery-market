@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nursery Market | Where Every Garden Begins 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#8FA87A;--olive:#6B7F4E;--dark-olive:#4A5D35;--beige:#F5F0E8;--warm-white:#FAF8F5;--earth-brown:#8B6F47;--dark-brown:#5C4A32;--text:#2D2D2D;--text-light:#5A5A5A;--soft-green:#E8EFE3;--border:#E0DCD4;--shadow:0 4px 24px rgba(74,93,53,0.08);--shadow-hover:0 12px 40px rgba(74,93,53,0.15);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--warm-white);line-height:1.7;overflow-x:hidden;}
+h1,h2,h3,h4,h5,h6{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--dark-olive);}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(250,248,245,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:all 0.3s;}
+header.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.06);}
+nav{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;height:72px;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}.logo img{height:100px;width:auto;object-fit:contain;}
+.logo-icon{width:92px;height:92px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.logo-text{font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.3rem;color:var(--dark-olive);line-height:1.2;}
+.logo-text span{display:block;font-size:0.65rem;font-weight:500;color:var(--earth-brown);letter-spacing:2px;text-transform:uppercase;}
+.nav-links{display:flex;list-style:none;gap:32px;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--text);font-weight:600;font-size:0.9rem;transition:color 0.3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--sage);transition:width 0.3s;border-radius:1px;}
+.nav-links a:hover{color:var(--olive);}.nav-links a:hover::after{width:100%;}
+.whatsapp-btn{background:#25D366;color:white!important;padding:10px 20px;border-radius:24px;font-weight:700;font-size:0.85rem;display:flex;align-items:center;gap:6px;transition:all 0.3s;text-decoration:none;}
+.whatsapp-btn:hover{background:#1DA851;transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,211,102,0.3);}
+.whatsapp-btn::after{display:none!important;}
+.mobile-menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark-olive);}
+.hero{margin-top:72px;position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,93,53,0.75) 0%,rgba(139,111,71,0.5) 100%);z-index:1;}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 24px;width:100%;}
+.hero-tag{display:inline-block;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);color:white;padding:8px 20px;border-radius:30px;font-size:0.85rem;font-weight:600;margin-bottom:24px;border:1px solid rgba(255,255,255,0.3);}
+.hero h1{font-size:3.8rem;font-weight:800;color:white;line-height:1.1;max-width:700px;margin-bottom:20px;}
+.hero-subtitle{font-size:1.25rem;color:rgba(255,255,255,0.9);max-width:560px;margin-bottom:40px;font-weight:400;}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;}
+.btn{padding:14px 32px;border-radius:30px;font-weight:700;font-family:'Montserrat',sans-serif;font-size:0.95rem;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;}
+.btn-primary{background:white;color:var(--dark-olive);}
+.btn-primary:hover{background:var(--beige);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+.btn-outline{background:transparent;color:white;border:2px solid rgba(255,255,255,0.4);}
+.btn-outline:hover{background:white;color:var(--dark-olive);border-color:white;}
+.trust-bar{background:var(--beige);padding:40px 0;position:relative;z-index:2;}
+.trust-grid{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+.trust-item{display:flex;align-items:center;gap:12px;font-weight:600;font-size:0.95rem;color:var(--dark-olive);}
+.trust-icon{width:36px;height:36px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.section{padding:100px 0;}
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+.section-header{text-align:center;margin-bottom:60px;}
+.section-header h2{font-size:2.4rem;margin-bottom:16px;}
+.section-header p{color:var(--text-light);font-size:1.1rem;max-width:600px;margin:0 auto;}
+.line{width:60px;height:4px;background:var(--sage);margin:20px auto;border-radius:2px;}
+.seedlings-section{background:white;}
+.seedlings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:30px;}
+.seedling-card{background:var(--warm-white);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:all 0.4s;border:1px solid var(--border);}
+.seedling-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-hover);}
+.seedling-img{height:200px;background:var(--soft-green);position:relative;overflow:hidden;}
+.seedling-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.seedling-card:hover .seedling-img img{transform:scale(1.08);}
+.seedling-badge{position:absolute;top:12px;right:12px;background:var(--sage);color:white;padding:5px 14px;border-radius:20px;font-size:0.75rem;font-weight:700;}
+.seedling-info{padding:24px;}
+.seedling-info h3{font-size:1.2rem;margin-bottom:8px;color:var(--dark-olive);}
+.seedling-info p{color:var(--text-light);font-size:0.9rem;margin-bottom:16px;}
+.seedling-prices{display:flex;gap:12px;margin-bottom:16px;}
+.price-tag{background:var(--soft-green);padding:6px 14px;border-radius:20px;font-size:0.85rem;font-weight:700;color:var(--dark-olive);}
+.seedling-cta{display:block;text-align:center;background:var(--olive);color:white;padding:12px;border-radius:12px;text-decoration:none;font-weight:700;font-size:0.9rem;transition:all 0.3s;}
+.seedling-cta:hover{background:var(--dark-olive);transform:translateY(-2px);}
+.pre-order-banner{background:var(--earth-brown);color:white;text-align:center;padding:20px;border-radius:16px;margin-top:50px;font-weight:600;font-size:1.1rem;}
+.about-section{background:var(--beige);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-content h2{font-size:2.2rem;margin-bottom:20px;}
+.about-content p{color:var(--text-light);margin-bottom:16px;font-size:1.05rem;}
+.about-image{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-hover);}
+.about-image img{width:100%;height:400px;object-fit:cover;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px;}
+.stat-box{background:white;padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow);}
+.stat-box h4{font-size:1.8rem;color:var(--sage);margin-bottom:4px;}
+.stat-box p{font-size:0.85rem;color:var(--text-light);margin:0;}
+.why-section{background:white;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+.why-card{text-align:center;padding:40px 24px;background:var(--warm-white);border-radius:20px;border:1px solid var(--border);transition:all 0.3s;}
+.why-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:var(--sage);}
+.why-icon{width:64px;height:64px;background:var(--soft-green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 20px;}
+.why-card h3{font-size:1.1rem;margin-bottom:12px;}
+.why-card p{font-size:0.9rem;color:var(--text-light);}
+.gallery-section{background:var(--beige);}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.gallery-item{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;cursor:pointer;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+.gallery-item:hover img{transform:scale(1.1);}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,0.6));color:white;font-weight:600;transform:translateY(100%);transition:transform 0.3s;}
+.gallery-item:hover .gallery-caption{transform:translateY(0);}
+.tips-section{background:white;}
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.tip-card{background:var(--warm-white);border-radius:16px;padding:30px;border:1px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden;}
+.tip-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--sage);transition:width 0.3s;}
+.tip-card:hover::before{width:6px;}
+.tip-card:hover{box-shadow:var(--shadow-hover);transform:translateX(4px);}
+.tip-number{font-size:2.5rem;font-weight:800;color:var(--sage);opacity:0.3;line-height:1;margin-bottom:12px;}
+.tip-card h3{font-size:1.1rem;margin-bottom:10px;}
+.tip-card p{font-size:0.9rem;color:var(--text-light);}
+.testimonials-section{background:var(--beige);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+.testimonial-card{background:white;padding:40px 30px;border-radius:20px;box-shadow:var(--shadow);position:relative;}
+.testimonial-card::before{content:'"';position:absolute;top:20px;right:30px;font-size:4rem;color:var(--sage);opacity:0.2;font-family:Georgia,serif;line-height:1;}
+.testimonial-stars{color:#E8A838;margin-bottom:16px;font-size:1.1rem;}
+.testimonial-text{font-style:italic;color:var(--text);margin-bottom:24px;line-height:1.7;}
+.testimonial-author{display:flex;align-items:center;gap:14px;}
+.author-avatar{width:48px;height:48px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.1rem;}
+.author-info h4{font-size:1rem;color:var(--dark-olive);margin-bottom:2px;}
+.author-info p{font-size:0.85rem;color:var(--text-light);}
+.contact-section{background:var(--dark-olive);color:white;}
+.contact-section h2{color:white;}.contact-section .section-header p{color:rgba(255,255,255,0.8);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.contact-info h3{color:white;font-size:1.5rem;margin-bottom:24px;}
+.contact-item{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.contact-icon{width:48px;height:48px;background:rgba(255,255,255,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+.contact-item div h4{color:white;font-size:1rem;margin-bottom:4px;}
+.contact-item div p{color:rgba(255,255,255,0.7);font-size:0.95rem;}
+.contact-cta{margin-top:30px;}
+.contact-cta .whatsapp-btn{display:inline-flex;padding:16px 36px;font-size:1rem;}
+
+/* ===== NEW SECTIONS ===== */
+.founder-section{background:white;}
+.founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.founder-images{position:relative;}
+.founder-img-main{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-hover);height:800px;}
+.founder-img-main img{width:100%;height:800px;object-fit:cover;}
+.founder-img-float{position:absolute;bottom:-30px;left:-30px;background:white;padding:20px;border-radius:16px;box-shadow:var(--shadow-hover);max-width:200px;}
+.founder-img-float img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;}
+.founder-img-float p{font-size:0.85rem;color:var(--text-light);margin:0;text-align:center;font-weight:600;}
+.founder-content h2{font-size:2.2rem;margin-bottom:20px;}
+.founder-content p{color:var(--text-light);margin-bottom:16px;font-size:1.05rem;}
+.founder-quote{background:var(--soft-green);padding:24px;border-radius:16px;border-left:4px solid var(--sage);margin:24px 0;}
+.founder-quote p{font-style:italic;color:var(--dark-olive);font-size:1.05rem;margin-bottom:12px;}
+.founder-quote cite{color:var(--earth-brown);font-weight:600;font-style:normal;font-size:0.95rem;}
+.founder-credentials{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.credential-box{background:var(--beige);padding:20px;border-radius:12px;text-align:center;}
+.credential-box .icon{font-size:1.8rem;margin-bottom:8px;}
+.credential-box h4{font-size:1rem;margin-bottom:4px;}
+.credential-box p{font-size:0.85rem;color:var(--text-light);margin:0;}
+
+.future-section{background:var(--beige);}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+.future-card{background:white;padding:32px;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--border);transition:all 0.3s;}
+.future-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:var(--sage);}
+.future-icon{width:56px;height:56px;background:var(--soft-green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:20px;}
+.future-card h3{font-size:1.15rem;margin-bottom:12px;}
+.future-card p{font-size:0.9rem;color:var(--text-light);margin-bottom:16px;}
+.future-card ul{list-style:none;padding:0;}
+.future-card ul li{font-size:0.85rem;color:var(--text-light);padding:6px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.future-card ul li:last-child{border-bottom:none;}
+.future-tag{display:inline-block;background:var(--sage);color:white;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;margin-top:12px;}
+.future-services{background:white;padding:40px;border-radius:20px;box-shadow:var(--shadow);margin-top:40px;}
+.future-services h3{font-size:1.4rem;margin-bottom:24px;text-align:center;}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.service-item{text-align:center;padding:20px;}
+.service-item .icon{font-size:2rem;margin-bottom:12px;}
+.service-item h4{font-size:1rem;margin-bottom:8px;}
+.service-item p{font-size:0.85rem;color:var(--text-light);margin:0;}
+
+.operations-section{background:white;}
+.operations-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.operations-content h2{font-size:2.2rem;margin-bottom:20px;}
+.operations-content p{color:var(--text-light);margin-bottom:16px;font-size:1.05rem;}
+.operations-steps{display:flex;flex-direction:column;gap:20px;margin-top:30px;}
+.op-step{display:flex;gap:20px;align-items:flex-start;}
+.op-number{width:44px;height:44px;background:var(--sage);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;}
+.op-step h4{color:var(--dark-olive);margin-bottom:6px;font-size:1rem;}
+.op-step p{font-size:0.9rem;color:var(--text-light);margin:0;}
+.operations-image{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-hover);}
+.operations-image img{width:100%;height:400px;object-fit:cover;}
+.quality-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px;}
+.quality-badge{background:var(--soft-green);padding:16px;border-radius:12px;display:flex;align-items:center;gap:12px;}
+.quality-badge .icon{font-size:1.5rem;}
+.quality-badge h4{font-size:0.95rem;margin-bottom:2px;}
+.quality-badge p{font-size:0.8rem;color:var(--text-light);margin:0;}
+
+footer{background:var(--dark-brown);color:white;padding:60px 0 20px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand h3{color:white;font-size:1.4rem;margin-bottom:12px;}
+.footer-brand h3 span{color:var(--sage);}
+.footer-brand p{opacity:0.7;font-size:0.9rem;margin-bottom:20px;}
+.footer-social{display:flex;gap:12px;}
+.footer-social a{width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:all 0.3s;font-size:1.1rem;}
+.footer-social a:hover{background:var(--sage);transform:translateY(-3px);}
+.footer-column h4{color:var(--sage);font-size:1rem;margin-bottom:20px;}
+.footer-column ul{list-style:none;}
+.footer-column ul li{margin-bottom:10px;}
+.footer-column ul li a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.9rem;transition:color 0.3s;}
+.footer-column ul li a:hover{color:var(--sage);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;opacity:0.5;}
+
+@media(max-width:968px){
+.hero h1{font-size:2.8rem;}.trust-grid{grid-template-columns:repeat(2,1fr);}.why-grid{grid-template-columns:repeat(2,1fr);}.tips-grid{grid-template-columns:repeat(2,1fr);}.testimonials-grid{grid-template-columns:1fr;}.about-grid,.contact-grid,.founder-grid,.operations-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}.future-grid{grid-template-columns:repeat(2,1fr);}.services-grid{grid-template-columns:repeat(2,1fr);}
+.founder-img-float{display:none;}
+}
+@media(max-width:640px){
+.nav-links{display:none;}.mobile-menu-btn{display:block;}.hero h1{font-size:2.2rem;}.trust-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}.tips-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.about-stats{grid-template-columns:1fr;}.future-grid{grid-template-columns:1fr;}.services-grid{grid-template-columns:1fr;}.quality-badges{grid-template-columns:1fr;}.founder-credentials{grid-template-columns:1fr;}
+}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.animate-in{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.animate-in.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header id="header">
+<nav>
+<a href="#" class="logo"><img src="images/logo.jpeg" alt="The Nursery Market" style="height:50px;width:auto;border-radius:8px;"></a>
+<ul class="nav-links">
+<li><a href="#seedlings">Seedlings</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#founder">Founder</a></li>
+<li><a href="#operations">Operations</a></li>
+<li><a href="#future">Future</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="https://wa.me/26879466265" class="whatsapp-btn" target="_blank">📱 Order</a></li>
+</ul>
+<button class="mobile-menu-btn">☰</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-bg"><img src="images/hero.jpg" alt="The Nursery Market - Healthy Seedlings"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div class="hero-tag">🌿 Eswatini's Trusted Seedling Supplier</div>
+<h1>Professionally Produced Vegetable Seedlings</h1>
+<p class="hero-subtitle">Supplying strong, healthy tray-grown seedlings to farmers and backyard growers across Eswatini</p>
+<div class="hero-buttons">
+<a href="https://wa.me/26879466265" class="btn btn-primary" target="_blank">📱 Order on WhatsApp</a>
+<a href="#seedlings" class="btn btn-outline">🌱 View Available Seedlings</a>
+</div>
+</div>
+</section>
+
+<section class="trust-bar">
+<div class="trust-grid">
+<div class="trust-item"><div class="trust-icon">✓</div>Healthy Root Development</div>
+<div class="trust-item"><div class="trust-icon">✓</div>Bulk Orders Welcome</div>
+<div class="trust-item"><div class="trust-icon">✓</div>Strong Transplant Performance</div>
+<div class="trust-item"><div class="trust-icon">✓</div>Serving Farmers Across Eswatini</div>
+</div>
+</section>
+
+<section class="section seedlings-section" id="seedlings">
+<div class="container">
+<div class="section-header">
+<h2>Seedlings Currently Available</h2>
+<div class="line"></div>
+<p>Healthy, professionally managed tray-grown seedlings ready for transplant</p>
+</div>
+<div class="seedlings-grid">
+<div class="seedling-card animate-in">
+<div class="seedling-img"><img src="images/seedling-tomato.jpg" alt="Tomato Seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="seedling-badge">In Stock</div></div>
+<div class="seedling-info"><h3>🍅 Tomato (Rodade)</h3><p>Strong, vigorous tomato seedlings with excellent fruit-setting potential. Ideal for open field and greenhouse production.</p><div class="seedling-prices"><span class="price-tag">100s — E95</span><span class="price-tag">200s — E190</span></div><a href="https://wa.me/26879466265?text=Hi, I would like to order Tomato (Rodade) seedlings" class="seedling-cta" target="_blank">Order on WhatsApp</a></div>
+</div>
+<div class="seedling-card animate-in">
+<div class="seedling-img"><img src="images/seedling-pepper.jpg" alt="Green Pepper Seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="seedling-badge">In Stock</div></div>
+<div class="seedling-info"><h3>🫑 Green Pepper (California Wonder)</h3><p>California Wonder variety — thick-walled, blocky peppers with excellent yield and disease resistance.</p><div class="seedling-prices"><span class="price-tag">100s — E95</span><span class="price-tag">200s — E190</span></div><a href="https://wa.me/26879466265?text=Hi, I would like to order Green Pepper (California Wonder) seedlings" class="seedling-cta" target="_blank">Order on WhatsApp</a></div>
+</div>
+<div class="seedling-card animate-in">
+<div class="seedling-img"><img src="images/seedling-cabbage.jpg" alt="Cabbage Seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="seedling-badge">In Stock</div></div>
+<div class="seedling-info"><h3>🥬 Cabbage</h3><p>Compact, uniform cabbage seedlings with strong root systems for excellent head formation and market quality.</p><div class="seedling-prices"><span class="price-tag">100s — E95</span><span class="price-tag">200s — E190</span></div><a href="https://wa.me/26879466265?text=Hi, I would like to order Cabbage seedlings" class="seedling-cta" target="_blank">Order on WhatsApp</a></div>
+</div>
+<div class="seedling-card animate-in">
+<div class="seedling-img"><img src="images/seedling-spinach.jpg" alt="Spinach Seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="seedling-badge">In Stock</div></div>
+<div class="seedling-info"><h3>🍃 Spinach</h3><p>Fast-growing, nutrient-dense spinach seedlings perfect for continuous harvesting and market gardening.</p><div class="seedling-prices"><span class="price-tag">100s — E95</span><span class="price-tag">200s — E190</span></div><a href="https://wa.me/26879466265?text=Hi, I would like to order Spinach seedlings" class="seedling-cta" target="_blank">Order on WhatsApp</a></div>
+</div>
+<div class="seedling-card animate-in">
+<div class="seedling-img"><img src="images/seedling-lettuce.jpg" alt="Lettuce Seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="seedling-badge">In Stock</div></div>
+<div class="seedling-info"><h3>🥗 Lettuce</h3><p>Crisp, tender lettuce seedlings for fresh market production. Quick turnaround from transplant to harvest.</p><div class="seedling-prices"><span class="price-tag">100s — E95</span><span class="price-tag">200s — E190</span></div><a href="https://wa.me/26879466265?text=Hi, I would like to order Lettuce seedlings" class="seedling-cta" target="_blank">Order on WhatsApp</a></div>
+</div>
+<div class="seedling-card animate-in">
+<div class="seedling-img"><img src="images/seedling-beetroot.jpg" alt="Beetroot Seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="seedling-badge">In Stock</div></div>
+<div class="seedling-info"><h3>🍠 Beetroot</h3><p>Vigorous beetroot seedlings with excellent root development for consistent, high-quality bulb production.</p><div class="seedling-prices"><span class="price-tag">100s — E95</span><span class="price-tag">200s — E190</span></div><a href="https://wa.me/26879466265?text=Hi, I would like to order Beetroot seedlings" class="seedling-cta" target="_blank">Order on WhatsApp</a></div>
+</div>
+<div class="seedling-card animate-in">
+<div class="seedling-img"><img src="images/seedling-onion.jpg" alt="Red Onion Seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="seedling-badge">In Stock</div></div>
+<div class="seedling-info"><h3>🧅 Red Onion</h3><p>Red onion seedlings with strong, upright growth habit. Excellent for both fresh market and storage.</p><div class="seedling-prices"><span class="price-tag">100s — E95</span><span class="price-tag">200s — E190</span></div><a href="https://wa.me/26879466265?text=Hi, I would like to order Red Onion seedlings" class="seedling-cta" target="_blank">Order on WhatsApp</a></div>
+</div>
+</div>
+<div class="pre-order-banner">📢 <strong>Pre-Bulk Orders Now Open</strong> — Contact us for commercial quantities and custom propagation schedules</div>
+</div>
+</section>
+
+<section class="section about-section" id="about">
+<div class="container">
+<div class="about-grid">
+<div class="about-content">
+<h2>About The Nursery Market</h2>
+<p>The Nursery Market is a vegetable seedling nursery based in Eswatini, specializing in the production and supply of healthy, professionally managed seedlings for commercial farmers, small-scale growers, and backyard gardeners.</p>
+<p>The nursery focuses on producing strong, uniform seedlings with healthy root systems to ensure better transplant establishment and crop performance. We use tray-based production with carefully prepared growing media and controlled nursery management practices.</p>
+<p>Founded by <strong>Mthethwa Kelvin Sibusiso</strong>, an agronomy graduate passionate about horticulture and nursery production, The Nursery Market aims to support sustainable agriculture and food security through reliable planting material and farmer-focused solutions.</p>
+<div class="about-stats">
+<div class="stat-box"><h4>7+</h4><p>Vegetable Varieties</p></div>
+<div class="stat-box"><h4>100%</h4><p>Tray-Grown</p></div>
+<div class="stat-box"><h4>Eswatini</h4><p>Locally Based</p></div>
+</div>
+</div>
+<div class="about-image"><img src="images/about-nursery.jpeg" alt="Inside The Nursery Market" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"></div>
+</div>
+</div>
+</section>
+
+<section class="section founder-section" id="founder">
+<div class="container">
+<div class="founder-grid">
+<div class="founder-images">
+<div class="founder-img-main"><img src="images/01-kelvin-portrait.jpeg" alt="Kelvin Mthethwa - Founder" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"></div>
+<div class="founder-img-float"><img src="images/02-kelvin-at-work.jpg" alt="Kelvin at work in the nursery" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#6B7F4E,#8FA87A)'"><p>At work in the nursery</p></div>
+</div>
+<div class="founder-content">
+<h2>Founder Profile</h2>
+<p><strong>Mthethwa Kelvin Sibusiso</strong> is the founder and managing director of The Nursery Market, an agronomy graduate passionate about horticulture, nursery production, and agricultural entrepreneurship.</p>
+<p>Kelvin holds a <strong>Bachelor of Science in Agronomy</strong> and a <strong>Certificate in Plant Nursery Training</strong>, giving him both the academic foundation and practical skills needed to run a professional seedling operation.</p>
+<p>With hands-on experience in crop production, nursery management, and agricultural consulting, he established The Nursery Market to bridge the gap between farmers and access to strong, reliable seedlings.</p>
+<div class="founder-quote">
+<p>"Every seedling we produce carries the future of a farmer's harvest. When a farmer succeeds, our community succeeds."</p>
+<cite>— Mthethwa Kelvin Sibusiso, Founder & Director</cite>
+</div>
+<div class="founder-credentials">
+<div class="credential-box"><div class="icon">🎓</div><h4>BSc Agronomy</h4><p>Academic Foundation</p></div>
+<div class="credential-box"><div class="icon">📜</div><h4>Nursery Certificate</h4><p>Practical Training</p></div>
+<div class="credential-box"><div class="icon">🌱</div><h4>Horticulture</h4><p>Core Expertise</p></div>
+<div class="credential-box"><div class="icon">🤝</div><h4>Consulting</h4><p>Farmer Support</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section operations-section" id="operations">
+<div class="container">
+<div class="section-header">
+<h2>Production & Operations</h2>
+<div class="line"></div>
+<p>How we grow strong, healthy seedlings every day</p>
+</div>
+<div class="operations-grid">
+<div class="operations-content">
+<p>The Nursery Market operates a professional tray-based seedling production system designed to deliver consistent quality, healthy root development, and high transplant success rates for every crop we produce.</p>
+<div class="operations-steps">
+<div class="op-step"><div class="op-number">1</div><div><h4>Growing Media Mix</h4><p>Compost + sawdust + sand blend for ideal root environment and drainage</p></div></div>
+<div class="op-step"><div class="op-number">2</div><div><h4>Tray-Based Production</h4><p>128-cell and 200-cell trays for uniform spacing and sterilised disease prevention</p></div></div>
+<div class="op-step"><div class="op-number">3</div><div><h4>Controlled Watering</h4><p>Morning watering at root zone, adjusted for weather and crop stage</p></div></div>
+<div class="op-step"><div class="op-number">4</div><div><h4>43% Shade Net Protection</h4><p>Protects young seedlings from intense sun while maintaining humidity</p></div></div>
+<div class="op-step"><div class="op-number">5</div><div><h4>Daily Monitoring & Feeding</h4><p>Visual inspection, growth tracking, balanced NPK and organic foliar feeds</p></div></div>
+</div>
+<div class="quality-badges">
+<div class="quality-badge"><div class="icon">✅</div><div><h4>4-6 True Leaves</h4><p>Minimum before sale</p></div></div>
+<div class="quality-badge"><div class="icon">✅</div><div><h4>White Root Systems</h4><p>Visible at tray base</p></div></div>
+<div class="quality-badge"><div class="icon">✅</div><div><h4>Uniform Growth</h4><p>Consistent height & colour</p></div></div>
+<div class="quality-badge"><div class="icon">✅</div><div><h4>Disease-Free</h4><p>Zero pest or stress signs</p></div></div>
+</div>
+</div>
+<div class="operations-image"><img src="images/04-kelvin-portrait.jpg" alt="Kelvin with seedlings" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"></div>
+</div>
+</div>
+</section>
+
+<section class="section future-section" id="future">
+<div class="container">
+<div class="section-header">
+<h2>Future Expansion</h2>
+<div class="line"></div>
+<p>Growing beyond vegetable seedlings to serve Eswatini's agricultural sector</p>
+</div>
+<div class="future-grid">
+<div class="future-card animate-in">
+<div class="future-icon">🌿</div>
+<h3>Herb Seedlings</h3>
+<p>Fresh herbs for restaurants, home cooks, and health-conscious consumers</p>
+<ul><li>🌿 Basil</li><li>🌿 Coriander</li><li>🌿 Parsley</li><li>🌿 Thyme & Rosemary</li></ul>
+<span class="future-tag">Launch: 12 months</span>
+</div>
+<div class="future-card animate-in">
+<div class="future-icon">🍋</div>
+<h3>Fruit Trees</h3>
+<p>Grafted trees for commercial orchards and homestead production</p>
+<ul><li>🍊 Citrus (oranges, lemons)</li><li>🥑 Avocado</li><li>🥭 Mango</li><li>🍎 Other varieties</li></ul>
+<span class="future-tag">Launch: 18-24 months</span>
+</div>
+<div class="future-card animate-in">
+<div class="future-icon">🌸</div>
+<h3>Ornamentals & Flowers</h3>
+<p>Beautifying Eswatini's gardens, landscapes, and events</p>
+<ul><li>🌸 Flowering shrubs</li><li>🌺 Indigenous species</li><li>🌼 Marigolds & petunias</li><li>🌷 Seasonal bedding</li></ul>
+<span class="future-tag">Launch: 12-18 months</span>
+</div>
+</div>
+<div class="future-services">
+<h3>🛠️ Agricultural Inputs & Services</h3>
+<div class="services-grid">
+<div class="service-item"><div class="icon">🍠</div><h4>Potting Soil</h4><p>Premium seedling mix</p></div>
+<div class="service-item"><div class="icon">🌾</div><h4>Compost</h4><p>Organic fertilisers</p></div>
+<div class="service-item"><div class="icon">🌱</div><h4>Seeds</h4><p>Quality vegetable seeds</p></div>
+<div class="service-item"><div class="icon">🐛</div><h4>Pest Control</h4><p>Organic solutions</p></div>
+<div class="service-item"><div class="icon">🏫</div><h4>Training</h4><p>Nursery workshops</p></div>
+<div class="service-item"><div class="icon">🚜</div><h4>Consulting</h4><p>On-farm support</p></div>
+<div class="service-item"><div class="icon">🤝</div><h4>Partnerships</h4><p>NGOs & government</p></div>
+<div class="service-item"><div class="icon">📦</div><h4>Bulk Contracts</h4><p>Custom propagation</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section why-section" id="why">
+<div class="container">
+<div class="section-header">
+<h2>Why Farmers Choose The Nursery Market</h2>
+<div class="line"></div>
+<p>Quality, consistency, and farmer-focused service you can rely on</p>
+</div>
+<div class="why-grid">
+<div class="why-card animate-in"><div class="why-icon">🌱</div><h3>Strong Root Systems</h3><p>Healthy root development for better transplant establishment and vigorous early growth.</p></div>
+<div class="why-card animate-in"><div class="why-icon">👨‍🌾</div><h3>Professionally Managed</h3><p>Carefully monitored production practices for consistent quality and disease-free seedlings.</p></div>
+<div class="why-card animate-in"><div class="why-icon">📦</div><h3>Bulk Orders Available</h3><p>Flexible production capacity for commercial and large-scale farming operations.</p></div>
+<div class="why-card animate-in"><div class="why-icon">💡</div><h3>Farmer Support</h3><p>Practical guidance and growing tips from transplant through to harvest.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+<div class="container">
+<div class="section-header">
+<h2>Inside The Nursery</h2>
+<div class="line"></div>
+<p>Authentic glimpses of our tray-based seedling production and nursery operations</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item animate-in"><img src="images/gallery-01.jpeg" alt="Tray Preparation" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#6B7F4E)'"><div class="gallery-caption">Tray Preparation</div></div>
+<div class="gallery-item animate-in"><img src="images/gallery-02.jpeg" alt="Germination Stage" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#6B7F4E,#8FA87A)'"><div class="gallery-caption">Germination Stage</div></div>
+<div class="gallery-item animate-in"><img src="images/gallery-03.jpeg" alt="Greenhouse Operations" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8FA87A,#4A5D35)'"><div class="gallery-caption">Greenhouse Operations</div></div>
+<div class="gallery-item animate-in"><img src="images/gallery-04.jpeg" alt="Farmers Collecting" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#6B7F4E,#8B6F47)'"><div class="gallery-caption">Farmers Collecting Seedlings</div></div>
+<div class="gallery-item animate-in"><img src="images/gallery-05.jpg" alt="Seedling Close-ups" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#4A5D35,#8FA87A)'"><div class="gallery-caption">Seedling Close-ups</div></div>
+<div class="gallery-item animate-in"><img src="images/gallery-06.jpg" alt="Watering" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#8B6F47,#6B7F4E)'"><div class="gallery-caption">Watering & Fertilizer</div></div>
+</div>
+</div>
+</section>
+
+<section class="section tips-section" id="tips">
+<div class="container">
+<div class="section-header">
+<h2>Tips with Grower Mac</h2>
+<div class="line"></div>
+<p>Practical agricultural guidance to help you succeed from transplant to harvest</p>
+</div>
+<div class="tips-grid">
+<div class="tip-card animate-in"><div class="tip-number">01</div><h3>How to Reduce Transplant Shock</h3><p>Water seedlings thoroughly before transplanting. Transplant in the late afternoon or on cloudy days to minimize stress. Ensure the root ball stays intact.</p></div>
+<div class="tip-card animate-in"><div class="tip-number">02</div><h3>Importance of Thinning Seedlings</h3><p>Remove weaker seedlings to give stronger ones space, light, and nutrients. Proper spacing prevents disease and promotes uniform growth.</p></div>
+<div class="tip-card animate-in"><div class="tip-number">03</div><h3>When to Start Feeding Seedlings</h3><p>Begin light feeding once the first true leaves appear. Use a balanced, diluted fertilizer to avoid root burn while supporting early growth.</p></div>
+<div class="tip-card animate-in"><div class="tip-number">04</div><h3>How to Harden Seedlings</h3><p>Gradually expose seedlings to outdoor conditions over 7-10 days before transplanting. Start with 2-3 hours of morning sun and increase daily.</p></div>
+<div class="tip-card animate-in"><div class="tip-number">05</div><h3>Why Proper Watering Matters</h3><p>Overwatering causes root rot; underwatering stresses plants. Water early in the morning, at the base of the plant, and adjust based on weather.</p></div>
+<div class="tip-card animate-in"><div class="tip-number">06</div><h3>Transplant Timing & Spacing</h3><p>Wait until seedlings have 4-6 true leaves. Follow recommended spacing for each crop to ensure good air circulation and optimal yield.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section testimonials-section" id="testimonials">
+<div class="container">
+<div class="section-header">
+<h2>What Farmers Say</h2>
+<div class="line"></div>
+<p>Real feedback from growers who trust our seedlings</p>
+</div>
+<div class="testimonials-grid">
+<div class="testimonial-card animate-in">
+<div class="testimonial-stars">★★★★</div>
+<p class="testimonial-text">"The seedlings were strong and established very well after transplanting. The root systems were clearly healthy — I had almost zero losses in my tomato field."</p>
+<div class="testimonial-author"><div class="author-avatar">M</div><div class="author-info"><h4>Mandla Dlamini</h4><p>Commercial Tomato Farmer, Manzini</p></div></div>
+</div>
+<div class="testimonial-card animate-in">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Healthy, uniform seedlings and excellent customer service. Kelvin even gave me advice on spacing and feeding that improved my cabbage yield significantly."</p>
+<div class="testimonial-author"><div class="author-avatar">S</div><div class="author-info"><h4>Sibongile Nkosi</h4><p>Small-Scale Grower, Mbabane</p></div></div>
+</div>
+<div class="testimonial-card animate-in">
+<div class="testimonial-stars">★★★★</div>
+<p class="testimonial-text">"I ordered 500 spinach seedlings for my community garden project. The quality was outstanding and the delivery was prompt. Will definitely order again."</p>
+<div class="testimonial-author"><div class="author-avatar">T</div><div class="author-info"><h4>Thabo Maseko</h4><p>Community Garden Coordinator</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section contact-section" id="contact">
+<div class="container">
+<div class="section-header">
+<h2>Contact Us</h2>
+<div class="line" style="background:rgba(255,255,255,0.3);"></div>
+<p>Ready to order or have questions? Reach out directly — we're here to help</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Get in Touch</h3>
+<div class="contact-item"><div class="contact-icon">📞</div><div><h4>Phone / WhatsApp</h4><p>7946 6265 / 7696 0269</p></div></div>
+<div class="contact-item"><div class="contact-icon">📧</div><div><h4>Email</h4><p>kelvinmthethwa@gmail.com</p></div></div>
+<div class="contact-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p>Eswatini — Serving farmers across the country</p></div></div>
+<div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Business Hours</h4><p>Mon - Sat: 7:00 AM - 5:00 PM</p></div></div>
+<div class="contact-cta"><a href="https://wa.me/26879466265" class="whatsapp-btn" target="_blank">📱 Order on WhatsApp</a></div>
+</div>
+<div class="contact-map"><img src="images/contact-map.jpg" alt="Location" style="width:100%;border-radius:20px;box-shadow:var(--shadow-hover);" onerror="this.style.display='none';this.parentElement.innerHTML='<div style='background:var(--soft-green);border-radius:20px;padding:60px;text-align:center;'><h3 style='color:var(--dark-olive);margin-bottom:12px;'>📍 Eswatini</h3><p style='color:var(--text-light);'>Serving farmers and growers across all regions of Eswatini</p></div>'"></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>The Nursery <span>Market</span></h3>
+<p>Supporting farmers, building agricultural knowledge, promoting healthy crop establishment, and contributing to food production in Eswatini.</p>
+<div class="footer-social"><a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a></div>
+</div>
+<div class="footer-column">
+<h4>Quick Links</h4>
+<ul><li><a href="#seedlings">Available Seedlings</a></li><li><a href="#about">About Us</a></li><li><a href="#founder">Founder</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#tips">Grower Tips</a></li></ul>
+</div>
+<div class="footer-column">
+<h4>Products</h4>
+<ul><li><a href="#">Tomato Seedlings</a></li><li><a href="#">Pepper Seedlings</a></li><li><a href="#">Cabbage & Spinach</a></li><li><a href="#">Bulk Orders</a></li></ul>
+</div>
+<div class="footer-column">
+<h4>Contact</h4>
+<ul><li><a href="tel:26879466265">📞 7946 6265</a></li><li><a href="tel:26876960269">📞 7696 0269</a></li><li><a href="https://wa.me/26879466265">💬 WhatsApp Order</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom"><p>© 2026 The Nursery Market. All rights reserved.</p><p>Where Every Garden Begins 🌿</p></div>
+</div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{const h=document.getElementById('header');if(window.scrollY>50)h.classList.add('scrolled');else h.classList.remove('scrolled');});
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.animate-in').forEach(el=>observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+</script>
+</body>
+</html>
